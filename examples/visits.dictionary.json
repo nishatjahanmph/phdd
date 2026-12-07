@@ -1,0 +1,21 @@
+{
+  "title": "Missed follow-up visits (synthetic example)",
+  "question": "Which clients are likely to miss their next scheduled visit, and which recorded barrier goes with it?",
+  "population": "Clients with a scheduled follow-up visit. Synthetic records; no real person is represented.",
+  "outcome": "missed_next = 1 when the next scheduled visit was not attended.",
+  "intended_use": "Program staff use the result to decide whom to call first. It must not be used to delay, deny or reduce care.",
+  "authorization": "Not needed: the example data are synthetic.",
+  "limitations": "The reason for a missed visit is not recorded. Interpreter availability is not recorded.",
+  "variables": [
+    {"name": "client_id", "label": "Client identifier", "type": "id", "required": true, "source": "registration", "sensitive": true},
+    {"name": "visit_date", "label": "Date of the current visit", "type": "date", "min": "2025-01-01", "max": "2026-12-31", "required": true, "source": "scheduling system", "sensitive": false},
+    {"name": "age", "label": "Age in years", "type": "integer", "min": 10, "max": 60, "required": true, "source": "registration", "sensitive": false},
+    {"name": "language", "label": "Preferred language", "type": "category", "allowed": ["English", "Spanish", "Navajo", "Other"], "required": true, "source": "intake form", "sensitive": true},
+    {"name": "county_type", "label": "County of residence, by type", "type": "category", "allowed": ["urban", "rural", "frontier"], "required": true, "source": "derived from address", "sensitive": false},
+    {"name": "miles_to_clinic", "label": "Road miles from home to clinic", "type": "integer", "min": 0, "max": 300, "required": true, "source": "derived from address", "sensitive": false},
+    {"name": "has_ride", "label": "Has transportation to the clinic", "type": "category", "allowed": ["yes", "no"], "required": false, "source": "intake form", "sensitive": false},
+    {"name": "insured", "label": "Has health coverage", "type": "category", "allowed": ["yes", "no"], "required": true, "source": "billing system", "sensitive": true},
+    {"name": "prior_missed", "label": "Visits missed in the past 12 months", "type": "integer", "min": 0, "max": 20, "required": true, "source": "scheduling system", "sensitive": false},
+    {"name": "missed_next", "label": "Next scheduled visit was missed", "type": "category", "allowed": ["0", "1"], "required": true, "source": "scheduling system", "sensitive": false}
+  ]
+}
